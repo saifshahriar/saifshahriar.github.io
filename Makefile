@@ -1,7 +1,12 @@
 SHELL = /bin/sh
 PORT = 1313
 
-.PHONY: serve build
+.PHONY: serve build run
+
+run:
+	$(MAKE) serve & \
+	${BROWSER} http://localhost:$(PORT)/ ; \
+	wait
 
 serve:
 	@command -v hugo >/dev/null 2>&1 || { printf '%s\n' "hugo: command not found in PATH" >&2; exit 1; }
