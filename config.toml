@@ -1,7 +1,10 @@
 baseurl = "https://example.com/"
-languageCode = "en-us"
+locale = "en-us"
 theme = "nostyleplease"
 pagination.pagerSize = 5
+
+[security]
+  allowContent = ['! ^text/org$']
 
 [markup]
   [markup.goldmark]
